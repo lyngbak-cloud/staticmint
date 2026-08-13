@@ -2,10 +2,13 @@
 
 package main
 
-import "os/exec"
+import (
+	"os/exec"
+	"strconv"
+)
 
 func setProcGroup(cmd *exec.Cmd) {}
 
 func killProcGroup(cmd *exec.Cmd) {
-	cmd.Process.Kill()
+	exec.Command("taskkill", "/T", "/F", "/PID", strconv.Itoa(cmd.Process.Pid)).Run()
 }

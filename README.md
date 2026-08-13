@@ -4,6 +4,8 @@ Export a documentation site built with the [Mintlify](https://mintlify.com) fram
 
 staticmint drives your own local `mint dev` preview (a production Next.js server) and crawls it, so pages come out exactly as Mintlify renders them.
 
+staticmint runs [docs.miget.com](https://docs.miget.com) in production.
+
 ## Why
 
 `mint dev` gives you a full local preview of your docs, but there is no self-serve way to turn it into files you can host yourself. staticmint fills that gap: run it against your docs repo and get a deployable directory.
@@ -14,6 +16,8 @@ staticmint drives your own local `mint dev` preview (a production Next.js server
 - Go 1.23+ to install the tool
 
 ## Install
+
+Download a prebuilt binary for Linux, macOS or Windows (amd64/x86_64 and arm64) from the [releases page](https://github.com/migetapp/staticmint/releases), or build from source:
 
 ```sh
 go install github.com/migetapp/staticmint@latest
@@ -82,6 +86,7 @@ Re-run the export on every content change; the bundle is a snapshot.
 - The search box posts to `/api/search`, which needs a backend you provide (any search service behind that path), otherwise search does not function in the static bundle.
 - `.md` links on pages auto-generated from OpenAPI specs return 404, since those have no MDX source and the hosted `.md` renderer is not part of the local preview.
 - staticmint depends on Mintlify internals: the `~/.mintlify` layout, `generatedDocsNav.json` and the flight payload behavior. Tested against `mint` 4.2.800 with client 0.0.3447. Pin your `mint` version for reproducible builds; a breaking upstream change fails the export loudly rather than producing a broken site.
+- Windows binaries are provided and cross-compile cleanly (`-start-server` stops the `mint dev` process tree via `taskkill`), but Windows is not yet tested end to end; Linux and macOS are. WSL is the well-trodden path on Windows.
 
 ## Licensing
 
