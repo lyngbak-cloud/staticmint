@@ -1,5 +1,5 @@
 module github.com/migetapp/staticmint
 
-go 1.23
+go 1.25.0
 
-require golang.org/x/net v0.30.0
+require golang.org/x/net v0.58.0
