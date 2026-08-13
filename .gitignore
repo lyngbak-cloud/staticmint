@@ -1,0 +1,5 @@
+/staticmint
+/out/
+/dist/
+*.log
+.DS_Store
