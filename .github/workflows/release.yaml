@@ -26,13 +26,7 @@ jobs:
             goarch=${target#*/}
             ext=""
             [ "$goos" = "windows" ] && ext=".exe"
-            CGO_ENABLED=0 GOOS=$goos GOARCH=$goarch go build -trimpath -ldflags "-s -w" -o "staticmint$ext" .
-            if [ "$goos" = "windows" ]; then
-              zip -q "dist/staticmint_${GITHUB_REF_NAME}_${goos}_${goarch}.zip" "staticmint$ext"
-            else
-              tar czf "dist/staticmint_${GITHUB_REF_NAME}_${goos}_${goarch}.tar.gz" "staticmint$ext"
-            fi
-            rm -f "staticmint$ext"
+            CGO_ENABLED=0 GOOS=$goos GOARCH=$goarch go build -trimpath -ldflags "-s -w" -o "dist/staticmint-${goos}-${goarch}${ext}" .
           done
           (cd dist && sha256sum * > checksums.txt)
 
