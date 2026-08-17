@@ -77,6 +77,20 @@ The exit code is non-zero if any page or referenced asset failed to export, whic
 7. Hides the local-preview toolbar the client mounts on every page, and injects any `-inject-head` HTML.
 8. Verifies that every internal link and asset reference in the bundle resolves, and reports what does not.
 
+## Previewing the bundle
+
+Serve the output directory over HTTP:
+
+```sh
+python3 -m http.server 8099 --directory dist
+# or, with clean-URL fallbacks matching production:
+npx serve dist -l 8099
+```
+
+Then open <http://127.0.0.1:8099/>.
+
+Do not open `dist/index.html` directly as a `file://` URL. Mintlify's client references its assets from the origin root (`/_next/static/css/...`, `/_next/static/chunks/...`), and under `file://` those resolve against your filesystem root instead, so no CSS or JavaScript loads and you get unstyled HTML. The bundle is built to be mounted at the root of a domain, which is where it lives in production.
+
 ## Hosting
 
 The bundle uses clean URLs (`route/index.html`), so any host that serves `index.html` for directory paths works. For the best result your server should also:
