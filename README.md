@@ -17,17 +17,17 @@ staticmint runs [docs.miget.com](https://docs.miget.com) in production.
 
 ## Install
 
-Download a prebuilt binary for Linux, macOS or Windows (amd64/x86_64 and arm64) from the [releases page](https://github.com/migetapp/staticmint/releases):
+Download a prebuilt binary for Linux, macOS or Windows (amd64/x86_64 and arm64) from the [releases page](https://github.com/lyngbak-cloud/staticmint/releases):
 
 ```sh
-curl -fsSL -o /usr/local/bin/staticmint https://github.com/migetapp/staticmint/releases/latest/download/staticmint-linux-amd64
+curl -fsSL -o /usr/local/bin/staticmint https://github.com/lyngbak-cloud/staticmint/releases/latest/download/staticmint-linux-amd64
 chmod +x /usr/local/bin/staticmint
 ```
 
 Or build from source:
 
 ```sh
-go install github.com/migetapp/staticmint@latest
+go install github.com/lyngbak-cloud/staticmint@latest
 ```
 
 ## Usage
