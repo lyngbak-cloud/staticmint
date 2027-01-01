@@ -1,4 +1,4 @@
-module github.com/migetapp/staticmint
+module github.com/lyngbak-cloud/staticmint
 
 go 1.25.0
 
